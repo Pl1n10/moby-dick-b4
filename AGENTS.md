@@ -212,6 +212,16 @@ Implemented symmetrically in both `useTasks.js` (frontend, optimistic) and `rout
 - **Status colors**: New (blue), In Progress (orange), Waiting (red), Resolved (green), Closed (gray)
 - **Style object `S`**: centralized in `styles.js` with `mono`, `sans`, `statusColors`, `inputBase`
 
+## Natale (`src/xmas/`)
+
+Dal 2026-12-17. Uno strato **sopra** il tema chiaro/scuro, non un terzo tema: luci in cima alla pagina, neve, pere, cappello sul titolo, palla di neve col pero sopra il footer, sfondi blu notte (`:root[data-xmas]` in `index.css`). Solo frontend, nessuna migration.
+
+- **Si accende e si spegne da solo**: 1 dicembre – 6 gennaio (`XMAS_SEASON` in `xmas.js`, valutato al caricamento della pagina). Fuori stagione sparisce anche il pulsante. Acceso per tutti di default; chi non lo vuole usa l'alberello nell'header (`localStorage` `kanbanops:xmas`, per browser).
+- **Non deve dare fastidio a chi lavora**: la neve è un canvas dietro al testo (`z-index: -1` dentro la root di `App`, che ha `isolation: isolate`: non toglierlo) e non riceve clic; accent, rosso, ambra e verde non cambiano, perché hanno un significato. Con `prefers-reduced-motion` niente neve e luci ferme.
+- Un clic su una pera della ghirlanda (o sulla palla di neve) ne fa cadere altre.
+- Palette e palla di neve vengono dalla cartolina di auguri aziendale 2026. L'immagine originale **non** sta nel repo (pubblico): solo ispirazione, nessun logo copiato.
+- I colori delle illustrazioni (pera, lampadine, cappello) sono esadecimali di proposito, come i badge.
+
 ## Auth Placeholder
 
 Header shows "Auth: OFF (Demo)" badge. Future Azure AD integration planned.

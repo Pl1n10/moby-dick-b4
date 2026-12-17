@@ -11,6 +11,12 @@
 // viewer opened, so a new entry must go on top with a later date.
 export const CHANGELOG = [
   {
+    date: '2026-12-17',
+    items: [
+      { type: 'new', text: 'KanbanOps si veste a festa fino all\'Epifania: lucine, un po\' di neve, una palla di vetro da scuotere e qualche pera. Se preferisci la board di sempre, spegni tutto con l\'alberello nell\'intestazione. Buone feste!' },
+    ],
+  },
+  {
     date: '2026-11-26',
     items: [
       { type: 'new', text: 'Se i case dei fornitori affollano la sezione, il pulsante «Case fornitori» nella barra li nasconde tutti, e li rimostra con un altro clic. La scelta resta sul tuo browser per ogni lavagna; la ricerca per numero di case li trova anche quando sono nascosti.' },

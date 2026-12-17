@@ -87,6 +87,62 @@
   --shadow: rgba(31,35,40,0.15);
 }
 
+/* Christmas layer (src/xmas/, December to 6 January): only backgrounds and
+   borders change, to the midnight blue of the company's 2026 Christmas card
+   (icy white by day). Accent, danger, amber and success keep their meaning
+   and their color. --xmas-glow is painted by the snow canvas. */
+:root[data-xmas] {
+  --xmas-wire: #3f6b52;
+  --xmas-glow: radial-gradient(90% 80% at 85% 100%, #1746b866, transparent 70%);
+  --bg: #070c1d;
+  --bg-sunken: #050916;
+  --surface: #0f1834;
+  --surface-hover: #172347;
+  --border-subtle: #1a2748;
+  --border: #2b3b66;
+}
+:root[data-xmas][data-theme="light"] {
+  --xmas-wire: #2f6b4a;
+  --xmas-glow: radial-gradient(90% 80% at 85% 100%, #a9ccff66, transparent 70%);
+  --bg: #fafcff;
+  --bg-sunken: #f0f5fc;
+  --surface: #f0f5fc;
+  --surface-hover: #e2ebf7;
+  --border-subtle: #d5e0ee;
+  --border: #c6d4e6;
+}
+
+.xmas-bulb {
+  animation: xmas-twinkle 2.8s ease-in-out infinite;
+}
+@keyframes xmas-twinkle {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+.xmas-pear, .xmas-globe {
+  cursor: pointer;
+}
+.xmas-globe-flake {
+  animation: xmas-globe-fall 6s linear infinite;
+}
+@keyframes xmas-globe-fall {
+  0% { transform: translateY(-14px); opacity: 0; }
+  20%, 70% { opacity: 1; }
+  100% { transform: translateY(46px); opacity: 0; }
+}
+.xmas-globe-shake {
+  transform-origin: 50% 100%;
+  animation: xmas-globe-shake 0.6s ease-in-out;
+}
+@keyframes xmas-globe-shake {
+  20%, 60% { transform: rotate(-7deg); }
+  40%, 80% { transform: rotate(7deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .xmas-bulb, .xmas-globe-flake, .xmas-globe-shake { animation: none; }
+  .xmas-pear, .xmas-globe { cursor: default; }
+}
+
 * {
   margin: 0;
   padding: 0;

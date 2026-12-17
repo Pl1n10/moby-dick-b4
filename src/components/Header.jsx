@@ -2,10 +2,14 @@ import S from '../styles.js'
 import UserMenu from '../auth/UserMenu.jsx'
 import { useBoard } from '../board/BoardProvider.jsx'
 import ThemeToggle from './ThemeToggle.jsx'
+import SantaHat from '../xmas/SantaHat.jsx'
+import XmasToggle from '../xmas/XmasToggle.jsx'
+import { useXmas } from '../xmas/xmas.js'
 import { useUserInfo } from '../auth/UserInfoProvider.jsx'
 
 export default function Header() {
   const { boards, board, goToBoard } = useBoard()
+  const xmas = useXmas()
   const { isSuperadmin, memberships } = useUserInfo()
   // Someone who belongs to a single board never sees boards at all: for the
   // backup team the multi-board deploy must go unnoticed. The switcher is
@@ -28,12 +32,14 @@ export default function Header() {
         }}>
           <img src="/mauden-logo.png" alt="Mauden — A RICOH Company" style={{ height: '56px', display: 'block' }} />
         </div>
-        <h1 style={{ margin: 0, fontSize: '20px', fontFamily: S.mono, fontWeight: 700, letterSpacing: '-0.02em' }}>
+        <h1 style={{ position: 'relative', margin: 0, fontSize: '20px', fontFamily: S.mono, fontWeight: 700, letterSpacing: '-0.02em' }}>
+          {xmas && <SantaHat />}
           KanbanOps
         </h1>
         <UserMenu />
       </div>
       <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
+      <XmasToggle />
       <ThemeToggle />
       {/* Board switcher. Visibility is permissive (2026-10-07): every board is
           listed, the role badges in UserMenu say what you can do on it. */}

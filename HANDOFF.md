@@ -1,10 +1,12 @@
 # HANDOFF.md — KanbanOps (repo: moby-dick-b4)
 
-Stato al 2026-11-26.
+Stato al 2026-12-17.
 
 ⚠️ **Nome UI ufficiale: KanbanOps**. Repo, path di deploy (`/opt/moby-dick-b4`), container Docker (`moby-db`/`moby-api`/`moby-nginx`) e package npm mantengono lo slug `moby-dick-b4` per non rompere remote/deploy.
 
 ## ▶ Ripresa
+
+**2026-12-17 — decorazioni di Natale (in `main`, da deployare con `engage`).** Solo frontend, nessuna migration; si spengono da sole dopo il 6 gennaio. Dettagli in `AGENTS.md`, "Natale". Voce «Novità» datata 2026-12-17: se il deploy slitta, correggere la data.
 
 **2026-11-26 — deploy del codice in due tempi (decisione di Roberto).** ✅ **Primo tempo fatto il 2026-11-26** (`engage` alle 09:57, prod = `c80fa20`, tag `mauden-prod-2026-11-26`, dump `~/backups/kanbanops/moby-2026-11-26-0957-c80fa20.sql.gz` sulla VM, voce «Novità» del 26/11 vista nel browser). Secondo `engage` lo stesso giorno per `5b5c69f` (una modifica rifiutata, es. chiusura con checklist aperta, torna subito indietro con un avviso): **prod = `5b5c69f`**, il tag resta su `c80fa20` (stesso schema). La voce di quel fix sta nella data del 26/11: chi aveva già aperto «Novità» quel giorno non vede il pallino, accettato. È andato in prod `main` (case Cohesity, password date dagli admin di lavagna, ricerca utenti) **con il `.env` invariato, `AUTH_MODE=local`**: nessuno viene sloggato, gli Accenture si pre-registrano e ricevono la password già da ora. Il login misto (blocco ⚠️ qui sotto) si attiva dopo, a parte, con solo `.env` + `engage --force`. Quando succede, **rimettere in cima a `src/changelog.js`** la voce «Torna l'accesso con l'account Microsoft…» (tolta dalla voce del 2026-11-26, è in `git show 794b46e:src/changelog.js`), con la data di quel giorno.
 

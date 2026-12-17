@@ -16,6 +16,10 @@ import TaskTable from './components/TaskTable.jsx'
 import RecurringModal from './components/RecurringModal.jsx'
 import OnCallBar from './components/OnCallBar.jsx'
 import Icon from './components/Icon.jsx'
+import Garland from './xmas/Garland.jsx'
+import SnowGlobe from './xmas/SnowGlobe.jsx'
+import Snow from './xmas/Snow.jsx'
+import { useXmas } from './xmas/xmas.js'
 
 // Rendered once per board (BoardApp keys it by slug): everything below is
 // about the current board — its sections, labels, features and API.
@@ -65,6 +69,8 @@ export default function App() {
   const isCrossPillar = isStorico || isReperibile
 
   const clearFilters = () => { setSearch(''); setFilterStatus(''); setFilterOwner(''); setFilterGroup('') }
+
+  const xmas = useXmas()
 
   // Bottom-right toast: undo outcomes and changes the server refused.
   const [undoToast, setUndoToast] = useState(null)
@@ -187,7 +193,9 @@ export default function App() {
   const canReorder = showDragHandle && !hasActiveFilters
 
   return (
-    <div style={{ minHeight: '100vh', background: 'var(--bg)', color: 'var(--text)' }}>
+    // isolate: the snow (z-index -1) falls above this background, below the text.
+    <div style={{ minHeight: '100vh', background: 'var(--bg)', color: 'var(--text)', isolation: 'isolate' }}>
+      {xmas && <><Snow /><Garland /></>}
       <Header />
       <IntegrationsAlert />
 
@@ -251,6 +259,7 @@ export default function App() {
         />
       </main>
 
+      {xmas && <SnowGlobe />}
       <Footer />
 
       {undoToast && (
