@@ -11,6 +11,12 @@
 // viewer opened, so a new entry must go on top with a later date.
 export const CHANGELOG = [
   {
+    date: '2026-12-18',
+    items: [
+      { type: 'fixed', text: 'I case dei fornitori arrivano senza owner e non si riusciva ad assegnarli: ora nella colonna Owner c\'è «Assegna…», un clic e scegli il collega. Con «—» in cima al menu un task torna senza owner.' },
+    ],
+  },
+  {
     date: '2026-12-17',
     items: [
       { type: 'new', text: 'KanbanOps si veste a festa fino all\'Epifania: lucine, un po\' di neve, una palla di vetro da scuotere e qualche pera. Se preferisci la board di sempre, spegni tutto con l\'alberello nell\'intestazione. Buone feste!' },

@@ -1,10 +1,12 @@
 # HANDOFF.md — KanbanOps (repo: moby-dick-b4)
 
-Stato al 2026-12-17.
+Stato al 2026-12-18.
 
 ⚠️ **Nome UI ufficiale: KanbanOps**. Repo, path di deploy (`/opt/moby-dick-b4`), container Docker (`moby-db`/`moby-api`/`moby-nginx`) e package npm mantengono lo slug `moby-dick-b4` per non rompere remote/deploy.
 
 ## ▶ Ripresa
+
+**2026-12-18 — i case importati si possono assegnare (in `main`, da deployare con `engage`).** Solo frontend, nessuna migration: cella Owner vuota → «Assegna…», voce «—» per togliere l'owner, e un owner uscito dalla lavagna resta nel menu. Voce «Novità» datata 2026-12-18: se il deploy slitta, correggere la data.
 
 **2026-12-17 — decorazioni di Natale (in `main`, da deployare con `engage`).** Solo frontend, nessuna migration; si spengono da sole dopo il 6 gennaio. Dettagli in `AGENTS.md`, "Natale". Voce «Novità» datata 2026-12-17: se il deploy slitta, correggere la data.
 

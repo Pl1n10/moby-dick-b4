@@ -1,17 +1,28 @@
 import { useState, useEffect, useRef } from 'react'
 import S from '../../styles.js'
 
-export default function EditableSelect({ value, options, onChange, renderValue }) {
+// `emptyLabel` makes the field optional: the menu starts with an empty choice
+// ("—") and an empty value shows this text, so there is something to click.
+export default function EditableSelect({ value, options, onChange, renderValue, emptyLabel }) {
   const [editing, setEditing] = useState(false)
   const ref = useRef(null)
 
   useEffect(() => { if (editing && ref.current) ref.current.focus() }, [editing])
 
+  const current = value ?? ''
+  const isEmpty = current === ''
+  const choices = options.map(o => (o && typeof o === 'object') ? o : { value: o, label: o })
+  // The current value must always be in the menu (e.g. an owner who left the
+  // board): otherwise the browser preselects the first choice, and picking
+  // that one fires no change event.
+  if (!isEmpty && !choices.some(o => o.value === current)) choices.unshift({ value: current, label: current })
+  if (emptyLabel || isEmpty) choices.unshift({ value: '', label: '—' })
+
   if (editing) {
     return (
       <select
         ref={ref}
-        value={value}
+        value={current}
         onChange={e => { onChange(e.target.value); setEditing(false) }}
         onBlur={() => setEditing(false)}
         style={{
@@ -21,11 +32,7 @@ export default function EditableSelect({ value, options, onChange, renderValue }
           minWidth: '100px',
         }}
       >
-        {options.map(o => {
-          const val = (o && typeof o === 'object') ? o.value : o
-          const label = (o && typeof o === 'object') ? o.label : o
-          return <option key={val} value={val}>{label}</option>
-        })}
+        {choices.map(o => <option key={o.value} value={o.value}>{o.label}</option>)}
       </select>
     )
   }
@@ -44,7 +51,9 @@ export default function EditableSelect({ value, options, onChange, renderValue }
       onMouseEnter={e => e.currentTarget.style.background = 'var(--surface-hover)'}
       onMouseLeave={e => e.currentTarget.style.background = 'transparent'}
     >
-      {renderValue ? renderValue(value) : value}
+      {isEmpty && emptyLabel
+        ? <span style={{ color: 'var(--muted)', fontStyle: 'italic', whiteSpace: 'nowrap' }}>{emptyLabel}</span>
+        : renderValue ? renderValue(value) : value}
     </span>
   )
 }

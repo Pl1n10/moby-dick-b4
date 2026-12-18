@@ -223,6 +223,7 @@ export default function TaskRow({ task, search, onUpdate, onDelete, readOnly = f
             value={task.owner}
             options={owners}
             onChange={v => onUpdate('owner', v)}
+            emptyLabel="Assegna…"
           />
         )}
       </td>
